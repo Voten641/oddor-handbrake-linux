@@ -1,0 +1,14 @@
+# kernel build junk
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+
+# makepkg junk
+pkg/pkg/
+pkg/src/
+pkg/*.pkg.tar.*

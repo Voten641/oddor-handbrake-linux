@@ -1,0 +1,13 @@
+post_install() {
+	dkms add oddor-handbrake/1.0
+	dkms install oddor-handbrake/1.0
+}
+
+pre_remove() {
+	dkms remove oddor-handbrake/1.0 --all
+}
+
+post_upgrade() {
+	pre_remove
+	post_install
+}

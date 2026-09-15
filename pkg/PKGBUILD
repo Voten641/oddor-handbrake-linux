@@ -1,0 +1,21 @@
+# Maintainer: shrek <kevinfl780@proton.me>
+pkgname=oddor-handbrake-dkms
+pkgver=1.0
+pkgrel=2
+pkgdesc="DKMS kernel driver for the ODDOR-HANDBRAKE USB handbrake (1021:1888)"
+arch=('any')
+license=('GPL-2.0-only')
+depends=('dkms')
+source=('Makefile'
+        'dkms.conf'
+        'oddor_handbrake.c')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+install=${pkgname}.install
+
+package() {
+	local dkmsdir="${pkgdir}/usr/src/oddor-handbrake-${pkgver}"
+
+	install -Dm644 "${srcdir}/Makefile" "${dkmsdir}/Makefile"
+	install -Dm644 "${srcdir}/dkms.conf" "${dkmsdir}/dkms.conf"
+	install -Dm644 "${srcdir}/oddor_handbrake.c" "${dkmsdir}/oddor_handbrake.c"
+}
