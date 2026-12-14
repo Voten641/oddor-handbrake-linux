@@ -26,9 +26,6 @@
 #include <linux/usb/input.h>
 #include <linux/input.h>
 
-#define ODDOR_VENDOR_ID		0x1021
-#define ODDOR_PRODUCT_ID	0x1888
-
 #define ODDOR_URB_BUF_SIZE	64	/* endpoint wMaxPacketSize */
 #define ODDOR_REPORT_SIZE	5	/* 1 buttons byte + 2x uint16 */
 
@@ -36,6 +33,12 @@
 #define ODDOR_SLIDER_MAX	32767
 
 #define ODDOR_NUM_BUTTONS	1
+
+static const struct usb_device_id oddor_table[] = {
+	{ USB_DEVICE(0x1021, 0x1888) },
+	{ USB_DEVICE(0x102a, 0x1888) }, /* ID 102a:1888 Ramos Technology Co., Ltd SIMAKER-Handbrake */
+	{ }
+};
 
 static const unsigned int oddor_button_codes[ODDOR_NUM_BUTTONS] = {
 	BTN_TRIGGER,
@@ -223,10 +226,6 @@ static void oddor_disconnect(struct usb_interface *intf)
 	kfree(oddor);
 }
 
-static const struct usb_device_id oddor_table[] = {
-	{ USB_DEVICE(ODDOR_VENDOR_ID, ODDOR_PRODUCT_ID) },
-	{ }
-};
 MODULE_DEVICE_TABLE(usb, oddor_table);
 
 static struct usb_driver oddor_driver = {
@@ -238,5 +237,5 @@ static struct usb_driver oddor_driver = {
 
 module_usb_driver(oddor_driver);
 
-MODULE_DESCRIPTION("Driver for the ODDOR-HANDBRAKE USB handbrake (1021:1888)");
+MODULE_DESCRIPTION("Driver for the ODDOR-HANDBRAKE USB handbrake (1021:1888, 102a:1888)");
 MODULE_LICENSE("GPL");
